@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aşkım 💗</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #ffc0cb;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  padding: 20px 15px 80px;
+}
+
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.card p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.small {
+  margin-top: 15px;
+  background: #ffe6ee;
+  padding: 12px;
+  border-radius: 14px;
+  font-size: 14px;
+}
+
+/* Kalpler & Fotoğraflar */
+.heart, .photo {
+  position: fixed;
+  top: -20%;
+  animation: fall linear infinite;
+  pointer-events: none;
+}
+
+.heart { font-size: 18px; }
+.photo { width: 60px; border-radius: 10px; }
+
+@keyframes fall {
+  to { transform: translateY(120vh); }
+}
+
+/* Müzik bildirimi */
+.tap {
+  position: fixed;
+  bottom: 15px;
+  font-size: 13px;
+  background: rgba(255,255,255,0.85);
+  padding: 8px 12px;
+  border-radius: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MÜZİK -->
+<audio id="music" src="muzik.mp3" loop></audio>
+
+<div class="container">
+  <div class="card">
+    <p>
+      her gece seni özleyerek uyuyorum ve her sabah seni daha çok severek uyanıyorum.<br>
+      gözlerini kapat ve huzurla uyu aşkım.<br>
+      seni her şeyinle çok seviyorum 💗
+    </p>
+
+    <div class="small">
+      biryerde bulduğumu sanma bu siteyi senin için yaptım 💕<br>
+      evinin direği hanimiş benin tatlışım hanimişim benim potişim<br>
+      kocan eren yaptı
+    </div>
+  </div>
+</div>
+
+<div class="tap">🔊 Müzik için ekrana dokun</div>
+
+<script>
+// Müzik: ilk tıklamada başlar
+const music = document.getElementById("music");
+let started = false;
+
+document.body.addEventListener("click", () => {
+  if (!started) {
+    music.play();
+    started = true;
+    document.querySelector(".tap").style.display = "none";
+  }
+});
+
+// Kalpler
+for (let i = 0; i < 18; i++) {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerText = "💗";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.animationDuration = (5 + Math.random() * 5) + "s";
+  document.body.appendChild(h);
+}
+
+// Fotoğraflar
+const photos = [
+  "foto1.jpg",
+  "foto2.jpg",
+  "foto3.jpg",
+  "foto4.jpg",
+  "foto5.jpg",
+  "foto6.jpg"
+];
+
+photos.forEach(src => {
+  const img = document.createElement("img");
+  img.src = src;
+  img.className = "photo";
+  img.style.left = Math.random() * 100 + "vw";
+  img.style.animationDuration = (6 + Math.random() * 6) + "s";
+  document.body.appendChild(img);
+});
+</script>
+
+</body>
+</html>
